@@ -1,6 +1,6 @@
 # Snowflake Cortex Agent benchmark
 
-Run the same question through Snowflake CoWork, the Snowflake CLI, the Cortex Agent REST API, and Claude’s Snowflake connector. Each path calls the same named Cortex Agent, **Streaming Analyst**.
+Run the same question through Snowflake CoWork, the Snowflake CLI, the Cortex Agent REST API, and Claude’s Snowflake connector. Each path calls the same named Cortex Agent, **Streaming Agent**. Its SQL object identifier is `STREAMING_ANALYST`.
 
 The demo seeds 60 fictional movies, 500 synthetic viewer profiles, and 20,000 activity events for October and November 2026 UTC. A semantic view defines views, completion, watch hours, likes, and watchlist adds. The [three-pass report](benchmark-results.md) includes the timings and how they were measured. [Expected SQL results](expected-results.json) covers the four smoke questions.
 
@@ -34,7 +34,7 @@ Expect **Standard 690, Basic 329, Premium 324**. For a timing comparison, start 
 
 ### Snowflake CoWork and CLI
 
-In Snowsight, navigate to **Agent Studio → Streaming Analyst → Preview → Preview in Snowflake CoWork**. Select the same role and warehouse you intend to use for the other calls. [Snowflake CoWork agent access](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork/deploy-agents)
+In Snowsight, navigate to **Agent Studio → Streaming Agent → Preview → Preview in Snowflake CoWork**. Select the same role and warehouse you intend to use for the other calls. [Snowflake CoWork agent access](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork/deploy-agents)
 
 The CLI runner submits four independent questions, including the benchmark question as Q4.
 
@@ -59,7 +59,7 @@ Each JSON line includes the answer, the agent’s SQL result rows, and client-me
 
 ### Optional Claude connector
 
-First create the managed MCP server with the same deployment profile and role. It exposes `streaming_analyst` and a read-only `query_streaming_demo` tool that accepts one of the four fixed baseline query IDs.
+First create the managed MCP server with the same deployment profile and role. It exposes `streaming_agent` and a read-only `query_streaming_demo` tool that accepts one of the four fixed baseline query IDs.
 
 ```sh
 snow sql --connection "$connection" --role "$deploy_role" --warehouse "$warehouse" \
@@ -82,7 +82,7 @@ snow sql --connection "$admin_connection" --role "$admin_role" --enhanced-exit-c
   -f 07_claude_access.sql
 ```
 
-In Claude’s Snowflake connector, enter `https://<your-account-host>/api/v2/databases/STREAMING_DEMO/schemas/ANALYTICS/mcp-servers/STREAMING_ANALYST_MCP` as the server URL. Retrieve the client ID and secret from an administrative Snowflake worksheet and paste the values directly into Claude. Select `STREAMING_DEMO_CLAUDE_READER` at consent if prompted. For the timed comparison, ask the benchmark question through Streaming Analyst. [Snowflake-managed MCP and OAuth](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp)
+In Claude’s Snowflake connector, enter `https://<your-account-host>/api/v2/databases/STREAMING_DEMO/schemas/ANALYTICS/mcp-servers/STREAMING_ANALYST_MCP` as the server URL. Retrieve the client ID and secret from an administrative Snowflake worksheet and paste the values directly into Claude. Select `STREAMING_DEMO_CLAUDE_READER` at consent if prompted. For the timed comparison, ask the benchmark question through Streaming Agent. [Snowflake-managed MCP and OAuth](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp)
 
 ```sql
 SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('STREAMING_DEMO_CLAUDE_OAUTH');

@@ -82,8 +82,8 @@ $$;
 CREATE OR REPLACE MCP SERVER STREAMING_DEMO.ANALYTICS.STREAMING_ANALYST_MCP
 FROM SPECIFICATION $$
 tools:
-  - name: streaming_analyst
-    title: Streaming Analyst
+  - name: streaming_agent
+    title: Streaming Agent
     type: CORTEX_AGENT_RUN
     identifier: STREAMING_DEMO.ANALYTICS.STREAMING_ANALYST
     description: Use this tool for natural-language questions about views, completion, watch hours, likes, and watchlist adds in the fictional streaming service.
