@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.jsonl
+*.key
+*.pem
+*.p8
+*.p12
+config.toml
+connections.toml

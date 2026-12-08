@@ -1,0 +1,35 @@
+{
+  "Q1": [
+    {"title": "Glass Orchard", "views": 539},
+    {"title": "Hidden Orchard", "views": 539},
+    {"title": "Fading Orchard", "views": 510},
+    {"title": "Copper Orchard", "views": 493},
+    {"title": "Distant Orchard", "views": 493}
+  ],
+  "Q2": [
+    {"completed_views": 558, "completion_rate": 0.440063, "genre": "Comedy", "views": 1268},
+    {"completed_views": 678, "completion_rate": 0.583979, "genre": "Documentary", "views": 1161},
+    {"completed_views": 688, "completion_rate": 0.55261, "genre": "Drama", "views": 1245},
+    {"completed_views": 0, "completion_rate": null, "genre": "Experimental", "views": 0},
+    {"completed_views": 593, "completion_rate": 0.458978, "genre": "Sci-fi", "views": 1292},
+    {"completed_views": 764, "completion_rate": 0.452339, "genre": "Thriller", "views": 1689}
+  ],
+  "Q3": [
+    {"month": "2026-10-01", "region": "Asia Pacific", "watch_hours": 1836.119444},
+    {"month": "2026-10-01", "region": "Europe", "watch_hours": 2209.109167},
+    {"month": "2026-10-01", "region": "Latin America", "watch_hours": 2062.199722},
+    {"month": "2026-10-01", "region": "North America", "watch_hours": 2157.728889},
+    {"month": "2026-11-01", "region": "Asia Pacific", "watch_hours": 1996.9425},
+    {"month": "2026-11-01", "region": "Europe", "watch_hours": 2247.485},
+    {"month": "2026-11-01", "region": "Latin America", "watch_hours": 2323.226667},
+    {"month": "2026-11-01", "region": "North America", "watch_hours": 2111.780278}
+  ],
+  "Q4": [
+    {"plan": "Basic", "watchlist_adds": 329},
+    {"plan": "Premium", "watchlist_adds": 324},
+    {"plan": "Standard", "watchlist_adds": 690}
+  ],
+  "overall": [
+    {"likes": 2315, "unique_viewers": 500}
+  ]
+}
